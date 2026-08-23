@@ -1,23 +1,99 @@
 [
   {
-    "title": "Portfolio Website",
-    "description": "My personal portfolio featuring a sleek UI and an integrated AI assistant that can answer questions about my skills, projects, and experience.",
-    "link": "https://github.com/YugAgarwal005/Yug-Agarwal-Portfolio",
-    "live": "/chat",
-    "tech": ["React", "Express", "Gemini API", "Tailwind CSS"]
+    "id": "codebyte",
+    "title": "CodeByte",
+    "tagline": "Gamified Full-Stack Coding Education Platform",
+    "category": "Full-Stack • EdTech Platform",
+    "description": "A gamified full-stack coding education platform that provides a structured, progressive pathway for learning coding languages (such as Java, C/C++, and Python).",
+    "highlights": [
+      "Structured language-learning roadmaps (Java, C/C++, Python) with progressive difficulty unlocks",
+      "Interactive coding modules, quizzes, and gamified progress tracking with XP and streaks",
+      "Dual authentication engine supporting JWT session tokens and secure Google OAuth integration",
+      "Modular MongoDB schema design for user progression, completed challenges, and state persistence"
+    ],
+    "link": "https://github.com/YugAgarwal005/CodeByte",
+    "live": "https://codebyte-by-yug.vercel.app/",
+    "tech": ["React", "Node.js", "Express", "MongoDB", "JWT", "Google OAuth", "Tailwind CSS"],
+    "caseStudy": {
+      "problem": "Learning programming syntax in isolation often leads to high drop-off rates and confusion due to lack of structured progress, immediate feedback, and motivation loops.",
+      "solution": "Built CodeByte, a gamified learning platform that breaks complex programming concepts into bite-sized levels, progressive mastery tracks, and verifiable achievement streaks.",
+      "architecture": "Client-Server architecture with React SPA frontend hosted on Vercel communicating via RESTful endpoints to an Express/Node.js backend, backed by MongoDB for user state and module cataloging.",
+      "keyFeatures": [
+        "Language Learning Tracks: Structured pathways for Java, C/C++, and Python from fundamentals to advanced algorithmic concepts.",
+        "Gamified XP & Milestone System: Real-time progress indicators, completion badges, and streak mechanics.",
+        "Secure Authentication: Hybrid auth supporting JWT token validation and Google OAuth 2.0 single sign-on.",
+        "Responsive, Modern UI: Dark-mode aesthetic with fluid interactions, zero horizontal overflow, and accessible typography."
+      ],
+      "technicalChallenges": [
+        "Designing an extensible database schema that allows adding new programming languages and modular problem sets without migrations.",
+        "Managing authenticated state seamlessly across token expiration and third-party OAuth redirect flows.",
+        "Optimizing client-side bundle size and state transitions for quick interactive feedback."
+      ],
+      "learnings": "Deepened understanding of full-stack session security, MongoDB schema indexing for user progression data, and designing engaging developer-education workflows."
+    }
   },
   {
+    "id": "inventory-management",
     "title": "Inventory Management System",
+    "tagline": "Transactional DBMS & Supply Chain Workflow Platform",
+    "category": "DBMS • Enterprise Web App",
     "description": "A comprehensive DBMS project featuring product cataloging, supplier tracking, and a transactional workflow for sales and restocking.",
+    "highlights": [
+      "End-to-end CRUD platform for inventory tracking, category classification, and supplier directories",
+      "Transactional logging for stock adjustments, restocking orders, and sales deductions",
+      "Automated low-stock threshold triggers and analytics overview for warehouse oversight",
+      "JWT-authenticated dashboard with protected API routes and structured error handling"
+    ],
     "link": "https://github.com/YugAgarwal005/Inventory-Management-Systemm",
     "live": "https://inventory-management-systemm-nine.vercel.app/",
-    "tech": ["React", "Node.JS", "Express", "Mongo DB", "JWT"]
+    "tech": ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS"],
+    "caseStudy": {
+      "problem": "Manual inventory tracking often causes discrepancies, delayed stock replenishment, and lack of visibility into supplier timelines.",
+      "solution": "Engineered a centralized web application that automates catalog management, tracks supplier transactions, and alerts managers when stock falls below critical thresholds.",
+      "architecture": "React frontend connected to Express.js REST API with MongoDB storing products, categories, transactions, and supplier registries.",
+      "keyFeatures": [
+        "Real-Time Stock Monitoring: Instant calculations of inventory valuation, available quantities, and low-stock alerts.",
+        "Supplier & Restock Workflow: Tracks supplier contact info, lead times, and purchase order status.",
+        "Transaction Audit Log: Historical records of every sale and inventory intake for operational transparency.",
+        "Protected Admin Routes: Token-based authorization preventing unauthorized changes to inventory catalogs."
+      ],
+      "technicalChallenges": [
+        "Handling concurrent inventory deduction requests and maintaining state consistency during rapid updates.",
+        "Designing query aggregations in MongoDB to quickly compute category-wise valuation and stock summaries."
+      ],
+      "learnings": "Gained practical mastery over DBMS design principles, database normalization vs. document embedding trade-offs, and transaction integrity."
+    }
   },
   {
+    "id": "contest-hub",
     "title": "Contest Hub",
+    "tagline": "Real-Time Multi-Platform Competitive Programming Dashboard",
+    "category": "Real-Time Tool • CP Utility",
     "description": "A modern, real-time dashboard that aggregates competitive programming contests from Codeforces, LeetCode, and CodeChef with live countdowns and smart filtering.",
+    "highlights": [
+      "Aggregates live and upcoming contest schedules across Codeforces, LeetCode, and CodeChef",
+      "Real-time countdown clocks, dynamic duration indicators, and automatic timezone synchronization",
+      "Instant multi-criteria filtering by platform, duration, and contest status (upcoming vs. active)",
+      "Lightweight, responsive interface designed for fast loading and zero distraction during contest prep"
+    ],
     "link": "https://github.com/YugAgarwal005/Contest-Tracker",
     "live": "https://contest-tracker-ivory.vercel.app/",
-    "tech": ["React", "Node.js", "Tailwind CSS"]
+    "tech": ["React", "Node.js", "Tailwind CSS", "REST APIs", "Vite"],
+    "caseStudy": {
+      "problem": "Competitive programmers waste time jumping between multiple contest platform websites to check dates, clash schedules, and countdowns.",
+      "solution": "Created Contest Hub, a unified dashboard that fetches, normalizes, and presents upcoming contest schedules from all top platforms in a clean, timezone-aware interface.",
+      "architecture": "React single-page application with responsive time-sync engine fetching contest API metadata and rendering real-time countdown tickers.",
+      "keyFeatures": [
+        "Unified Schedule Feed: Codeforces, CodeChef, and LeetCode contests in a single chronological stream.",
+        "Timezone-Aware Timers: Automatically converts contest start times to the user's local timezone with live second-by-second countdowns.",
+        "Platform Filtering & Quick Links: 1-click navigation directly to contest registration and contest room pages.",
+        "Mobile-Optimized Experience: Clean cards that provide complete contest info at a glance on any screen size."
+      ],
+      "technicalChallenges": [
+        "Parsing and reconciling diverse timestamp formats and API rate limits across different CP platform endpoints.",
+        "Implementing precise client-side interval timers without causing unnecessary React re-renders or battery drain."
+      ],
+      "learnings": "Mastered temporal data synchronization in JavaScript, efficient timer lifecycle management in React, and building user-centric developer productivity utilities."
+    }
   }
 ]

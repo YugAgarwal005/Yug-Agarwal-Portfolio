@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
-import { Github, Linkedin, Mail, Code2, Terminal, ExternalLink, Globe } from "lucide-react";
+import { Github, Linkedin, Mail, Code2, Terminal, ExternalLink, Globe, Copy, Check } from "lucide-react";
 import { motion } from "motion/react";
 import { siteConfig } from "@/src/lib/site";
 import Navbar from "@/src/components/Navbar";
@@ -19,18 +19,125 @@ function ScrollToHash() {
 
   useEffect(() => {
     if (hash) {
-      const element = document.getElementById(hash.slice(1));
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 120);
-      }
-    } else {
+      const id = hash.replace("#", "");
+      const timer = setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          const navHeight = 90;
+          const targetY = element.getBoundingClientRect().top + window.pageYOffset - navHeight;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+        }
+      }, 100);
+      return () => clearTimeout(timer);
+    } else if (pathname === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [pathname, hash]);
 
   return null;
+}
+
+function Footer() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(siteConfig.links.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  return (
+    <footer className="pt-20 pb-12 border-t border-white/5 bg-black/60 backdrop-blur-2xl">
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-12">
+          {/* Branding & Mission */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <div className="text-2xl sm:text-3xl font-black tracking-tight font-heading text-white">
+                Yug Agarwal<span className="text-indigo-500">.</span>
+              </div>
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-sm">
+                {siteConfig.role} • Pre-Final Year @ IIIT Bhubaneswar
+              </p>
+            </div>
+            
+            <div className="flex flex-wrap gap-3">
+              <a href={siteConfig.links.github} target="_blank" rel="noreferrer" className="size-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 hover:border-indigo-500/50 transition-all duration-300 shadow-sm" title="GitHub">
+                <Github size={18} />
+              </a>
+              <a href={siteConfig.links.linkedin} target="_blank" rel="noreferrer" className="size-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 hover:border-indigo-500/50 transition-all duration-300 shadow-sm" title="LinkedIn">
+                <Linkedin size={18} />
+              </a>
+              <button 
+                onClick={handleCopy}
+                className="size-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 hover:border-indigo-500/50 transition-all duration-300 shadow-sm relative group cursor-pointer"
+                title="Copy Email (imyug2005@gmail.com)"
+                aria-label="Copy Email"
+              >
+                {copied ? <Check size={18} className="text-emerald-400" /> : <Mail size={18} />}
+                {copied && (
+                  <span className="absolute -top-7 px-2 py-0.5 rounded-md bg-slate-900 border border-white/10 text-[10px] font-bold text-emerald-400 whitespace-nowrap shadow-lg">
+                    Copied!
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Links Grid */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+            <div className="space-y-4">
+              <h4 className="font-bold uppercase tracking-wider text-slate-400 font-mono">Sections</h4>
+              <ul className="space-y-2.5">
+                <li><Link to="/#projects" className="text-slate-300 hover:text-indigo-400 transition-colors">Featured Projects</Link></li>
+                <li><Link to="/#cp" className="text-slate-300 hover:text-indigo-400 transition-colors">Competitive Programming</Link></li>
+                <li><Link to="/#skills" className="text-slate-300 hover:text-indigo-400 transition-colors">Technical Skills</Link></li>
+                <li><Link to="/#achievements" className="text-slate-300 hover:text-indigo-400 transition-colors">Achievements</Link></li>
+                <li><Link to="/#about" className="text-slate-300 hover:text-indigo-400 transition-colors">About Me</Link></li>
+              </ul>
+            </div>
+            
+            <div className="space-y-4">
+              <h4 className="font-bold uppercase tracking-wider text-slate-400 font-mono">Coding Profiles</h4>
+              <ul className="space-y-2.5">
+                <li><a href={siteConfig.links.codeforces} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-blue-400 transition-colors flex items-center gap-1.5"><Code2 size={13} /> Codeforces (1554)</a></li>
+                <li><a href={siteConfig.links.codechef} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-purple-400 transition-colors flex items-center gap-1.5"><Globe size={13} /> CodeChef (4★ 1812)</a></li>
+                <li><a href={siteConfig.links.leetcode} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5"><Terminal size={13} /> LeetCode (1840)</a></li>
+                <li><a href={siteConfig.links.codolio} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1.5"><ExternalLink size={13} /> Codolio Tracker</a></li>
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="font-bold uppercase tracking-wider text-slate-400 font-mono">Direct Contact</h4>
+              <ul className="space-y-2.5">
+                <li><a href={siteConfig.links.resume} target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1"><span>View Resume (PDF)</span> <ExternalLink size={12} /></a></li>
+                <li><Link to="/chat" className="text-purple-400 hover:text-purple-300 font-bold">Ask AI Consultant</Link></li>
+                <li className="pt-1">
+                  <button
+                    onClick={handleCopy}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs transition-all cursor-pointer"
+                  >
+                    {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                    <span>{copied ? "Copied Email!" : siteConfig.links.email}</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+          <div>
+            © {new Date().getFullYear()} Yug Agarwal. All rights reserved.
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Open for Software Engineering Internships</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
 export default function App() {
@@ -226,67 +333,7 @@ export default function App() {
           </Routes>
         </main>
         <ChatWidget />
-        <footer className="pt-24 pb-12 border-t border-white/5 bg-black/45 backdrop-blur-2xl">
-          <div className="container mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 pb-16">
-              {/* Branding & Mission */}
-              <div className="lg:col-span-5 space-y-8">
-                <div className="space-y-4">
-                  <span className="text-3xl font-black tracking-tighter font-heading">
-                    Yug Agarwal<span className="text-indigo-500">.</span>
-                  </span>
-                  <p className="text-slate-500 dark:text-slate-400 text-lg leading-relaxed max-w-sm">
-                    {siteConfig.role}
-                  </p>
-                </div>
-                
-                <div className="flex flex-wrap gap-4">
-                  <a href={siteConfig.links.github} target="_blank" rel="noreferrer" className="size-12 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:border-indigo-500 transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-indigo-500/10" title="Github">
-                    <Github size={20} />
-                  </a>
-                  <a href={siteConfig.links.linkedin} target="_blank" rel="noreferrer" className="size-12 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:border-indigo-500 transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-indigo-500/10" title="LinkedIn">
-                    <Linkedin size={20} />
-                  </a>
-                </div>
-              </div>
-
-              {/* Links Grid */}
-              <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-12">
-                <div className="space-y-6">
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Navigation</h4>
-                  <ul className="space-y-4">
-                    <li><Link to="/#projects" className="text-sm font-bold text-slate-500 hover:text-indigo-500 transition-colors">Projects</Link></li>
-                    <li><Link to="/#about" className="text-sm font-bold text-slate-500 hover:text-indigo-500 transition-colors">Experience</Link></li>
-                    <li><Link to="/chat" className="text-sm font-bold text-slate-500 hover:text-indigo-500 transition-colors">AI Neural Interface</Link></li>
-                  </ul>
-                </div>
-                
-                <div className="space-y-6">
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Profiles</h4>
-                  <ul className="space-y-4">
-                    <li><a href={siteConfig.links.codeforces} target="_blank" rel="noreferrer" className="text-sm font-bold text-slate-500 hover:text-indigo-500 transition-colors flex items-center gap-2"><Code2 size={14} /> Codeforces</a></li>
-                    <li><a href={siteConfig.links.codechef} target="_blank" rel="noreferrer" className="text-sm font-bold text-slate-500 hover:text-indigo-500 transition-colors flex items-center gap-2"><Globe size={14} /> CodeChef</a></li>
-                    <li><a href={siteConfig.links.leetcode} target="_blank" rel="noreferrer" className="text-sm font-bold text-slate-500 hover:text-indigo-500 transition-colors flex items-center gap-2"><Terminal size={14} /> LeetCode</a></li>
-                  </ul>
-                </div>
-
-
-              </div>
-            </div>
-
-            <div className="pt-12 border-t border-slate-100 dark:border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-              <div className="text-xs font-black uppercase tracking-widest text-slate-400">
-                Yug Agarwal. Logic x Design.
-              </div>
-              <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400">
-                  <div className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Available for collaborations
-                </div>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </div>
     </BrowserRouter>
   );
