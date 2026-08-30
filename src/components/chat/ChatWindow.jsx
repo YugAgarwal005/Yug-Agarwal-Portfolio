@@ -1,15 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
 import ReactMarkdown from "react-markdown";
-import { Send, Loader2, User, Bot, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { cn } from "@/lib/utils";
+import { Send, User, Bot, Trash2 } from "lucide-react";
 
-export default function ChatWindow({ dark }) {
+export default function ChatWindow() {
   const [messages, setMessages] = useState([
-    { role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, skills, projects, or how to collaborate." }
+    { role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, competitive programming ratings, full-stack projects, or technical skills." }
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -33,7 +29,6 @@ export default function ChatWindow({ dark }) {
     setIsLoading(true);
 
     try {
-      // Ensure we include all messages including the new one
       const currentMessages = customInput ? messages : [...messages, { role: "user", content: messageToSend }];
       
       const response = await fetch("/api/chat", {
@@ -54,7 +49,7 @@ export default function ChatWindow({ dark }) {
       setMessages(prev => [...prev, { 
         role: "assistant", 
         content: isQuotaError 
-          ? "⚠️ **Temporarily Unavailable**: I'm currently receiving too many requests or the model is under high demand. Please try again in 30-60 seconds." 
+          ? "⚠️ **Temporarily Unavailable**: High request volume. Please try again in a few moments." 
           : (error.message || "Sorry, I encountered an error. Please try again later.")
       }]);
     } finally {
@@ -63,144 +58,116 @@ export default function ChatWindow({ dark }) {
   };
 
   const clearChat = () => {
-    setMessages([{ role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, skills, projects, or how to collaborate." }]);
+    setMessages([{ role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, competitive programming ratings, full-stack projects, or technical skills." }]);
   };
 
   const suggestions = [
     "What are your competitive programming achievements?",
-    "Tell me about your tech stack and projects.",
+    "Tell me about CodeByte and your tech stack.",
     "Are you open to internships?",
     "How can I get in touch with you?",
   ];
 
   return (
-    <div className={cn(
-      "flex flex-col h-full relative transition-all duration-500",
-      "bg-slate-950/40 backdrop-blur-3xl text-slate-100"
-    )}>
+    <div className="flex flex-col h-full bg-white text-gray-900">
       {/* Header */}
-      <div className={cn(
-        "px-8 py-6 border-b flex justify-between items-center z-10",
-        "border-white/5 bg-white/5 backdrop-blur-md"
-      )}>
-        <div className="flex items-center gap-4">
-          <div className="relative">
-            <div className="absolute inset-0 bg-indigo-500 rounded-full blur-md opacity-50 animate-pulse" />
-            <div className="relative size-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white">
-              <Bot size={24} />
-            </div>
-            <div className="absolute -bottom-1 -right-1 size-4 rounded-full bg-emerald-500 border-4 border-slate-950" />
+      <div className="px-5 py-3.5 border-b border-gray-200 flex justify-between items-center bg-gray-50/70">
+        <div className="flex items-center gap-3">
+          <div className="size-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold font-mono">
+            YA
           </div>
-          <div className="flex flex-col">
-            <span className="text-lg font-black tracking-tighter font-heading text-white">AI Consultant</span>
-            <span className="text-[10px] text-slate-400 uppercase tracking-[0.3em] font-black">Neural Interface v2.0</span>
+          <div>
+            <span className="text-sm font-bold text-gray-900 block leading-tight">Yug's Portfolio Assistant</span>
+            <span className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              Online
+            </span>
           </div>
         </div>
-        <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="size-10 rounded-xl hover:bg-white/10 text-slate-400 hover:text-red-400 transition-all"
-            onClick={clearChat}
-          >
-            <Trash2 size={20} />
-          </Button>
-        </div>
+        <button 
+          onClick={clearChat}
+          className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+          title="Clear chat history"
+        >
+          <Trash2 size={16} />
+        </button>
       </div>
 
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-8 md:p-12 no-scrollbar" ref={scrollRef}>
-        <div className="flex flex-col gap-10 max-w-4xl mx-auto">
-          {messages.map((message, i) => (
-            <motion.div 
-              key={i} 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={cn(
-                "flex items-start gap-6",
-                message.role === "user" ? "flex-row-reverse" : "flex-row"
-              )}
-            >
-              <div className={cn(
-                "size-12 rounded-2xl shrink-0 shadow-lg flex items-center justify-center bg-indigo-600 text-white"
-              )}>
-                {message.role === "user" ? <User size={20} /> : <Bot size={20} />}
-              </div>
-              
-              <div className={cn(
-                "group relative max-w-[85%] rounded-[2rem] p-6 text-base md:text-lg leading-relaxed shadow-sm transition-all duration-300",
-                message.role === "user" 
-                  ? "bg-indigo-600 text-white rounded-tr-none shadow-indigo-500/20" 
-                  : "bg-slate-900/80 text-slate-100 rounded-tl-none border border-white/5"
-              )}>
-                <div className={cn(
-                  "markdown-body prose max-w-none prose-invert text-inherit",
-                  message.role === "user" 
-                    ? "prose-p:text-white prose-headings:text-white prose-strong:text-white text-white" 
-                    : "prose-p:text-slate-100 prose-headings:text-white prose-strong:text-indigo-300 text-slate-100"
-                )}>
-                  <ReactMarkdown>{message.content}</ReactMarkdown>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-          {isLoading && (
-            <div className="flex items-start gap-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-               <div className="size-12 rounded-2xl bg-indigo-600/20 flex items-center justify-center shrink-0 animate-pulse text-indigo-400">
-                 <Bot size={20} />
-               </div>
-               <div className="bg-slate-900/80 p-6 rounded-[2rem] rounded-tl-none border border-white/5 w-24 flex justify-center">
-                  <div className="flex gap-2">
-                    <div className="size-1.5 rounded-full bg-indigo-500 animate-bounce" />
-                    <div className="size-1.5 rounded-full bg-indigo-500 animate-bounce [animation-delay:-0.15s]" />
-                    <div className="size-1.5 rounded-full bg-indigo-500 animate-bounce [animation-delay:-0.3s]" />
-                  </div>
-               </div>
+      {/* Messages Scroll View */}
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4" ref={scrollRef}>
+        {messages.map((message, i) => (
+          <motion.div 
+            key={i} 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className={`flex items-start gap-2.5 ${message.role === "user" ? "flex-row-reverse" : "flex-row"}`}
+          >
+            <div className={`size-7 rounded-md shrink-0 flex items-center justify-center text-xs font-semibold ${
+              message.role === "user" ? "bg-gray-800 text-white" : "bg-blue-50 text-blue-600 border border-blue-100"
+            }`}>
+              {message.role === "user" ? <User size={14} /> : <Bot size={14} />}
             </div>
-          )}
-        </div>
+            
+            <div className={`max-w-[85%] rounded-lg p-3.5 text-xs sm:text-sm leading-relaxed ${
+              message.role === "user" 
+                ? "bg-blue-600 text-white" 
+                : "bg-gray-50 text-gray-800 border border-gray-200"
+            }`}>
+              <div className="markdown-body prose prose-sm max-w-none text-inherit prose-p:my-1 prose-headings:my-1 prose-ul:my-1">
+                <ReactMarkdown>{message.content}</ReactMarkdown>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+        {isLoading && (
+          <div className="flex items-start gap-2.5">
+            <div className="size-7 rounded-md bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+              <Bot size={14} />
+            </div>
+            <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 flex gap-1.5 items-center">
+              <div className="size-1.5 rounded-full bg-blue-600 animate-bounce" />
+              <div className="size-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:-0.15s]" />
+              <div className="size-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:-0.3s]" />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Footer / Input */}
-      <div className={cn(
-        "p-8 md:p-12 border-t z-10 transition-all duration-300",
-        "bg-black/40 backdrop-blur-xl border-white/5"
-      )}>
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">
-            {suggestions.map((suggestion) => (
-              <button
-                key={suggestion}
-                type="button"
-                onClick={() => {
-                  setMessages(prev => [...prev, { role: "user", content: suggestion }]);
-                  handleSubmit(undefined, suggestion);
-                }}
-                disabled={isLoading}
-                className="text-[10px] font-black uppercase tracking-widest px-6 py-3 rounded-2xl bg-white/5 border border-white/5 hover:border-indigo-500 hover:text-indigo-400 text-slate-300 transition-all whitespace-nowrap active:scale-95"
-              >
-                {suggestion}
-              </button>
-            ))}
-          </div>
-
-          <form onSubmit={handleSubmit} className="relative flex gap-4">
-            <Input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Query the system..."
-              className="flex-1 rounded-[1.5rem] h-16 px-8 text-lg border-white/10 bg-slate-950/80 text-white focus-visible:ring-indigo-500/50 shadow-inner"
+      <div className="p-3 sm:p-4 border-t border-gray-200 bg-gray-50/50 space-y-3">
+        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+          {suggestions.map((suggestion) => (
+            <button
+              key={suggestion}
+              type="button"
+              onClick={() => {
+                setMessages(prev => [...prev, { role: "user", content: suggestion }]);
+                handleSubmit(undefined, suggestion);
+              }}
               disabled={isLoading}
-            />
-            <Button 
-              type="submit" 
-              disabled={isLoading || !input.trim()}
-              className="size-16 shrink-0 rounded-2xl bg-indigo-600 text-white hover:bg-indigo-500 shadow-2xl shadow-indigo-600/20 active:scale-90 transition-all transform"
+              className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-white border border-gray-200 hover:border-blue-400 hover:text-blue-600 text-gray-600 transition-colors whitespace-nowrap cursor-pointer shadow-2xs shrink-0"
             >
-              <Send size={24} />
-            </Button>
-          </form>
+              {suggestion}
+            </button>
+          ))}
         </div>
+
+        <form onSubmit={handleSubmit} className="flex gap-2">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask a question about projects, skills, or achievements..."
+            className="flex-1 rounded-lg h-10 px-3 text-xs sm:text-sm border border-gray-300 bg-white text-gray-900 focus:outline-none focus:border-blue-600 shadow-2xs"
+            disabled={isLoading}
+          />
+          <button 
+            type="submit" 
+            disabled={isLoading || !input.trim()}
+            className="h-10 px-3.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 transition-colors flex items-center justify-center cursor-pointer shadow-xs"
+          >
+            <Send size={15} />
+          </button>
+        </form>
       </div>
     </div>
   );
