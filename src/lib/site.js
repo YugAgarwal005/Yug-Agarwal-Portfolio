@@ -16,7 +16,7 @@ export const siteConfig = {
   skillCategories: [
     {
       name: "Languages",
-      skills: ["C++", "C", "Python", "JavaScript", "SQL"]
+      skills: ["C++", "C", "Python", "JavaScript", "TypeScript", "SQL"]
     },
     {
       name: "Frontend",
@@ -28,7 +28,7 @@ export const siteConfig = {
     },
     {
       name: "Databases",
-      skills: ["MongoDB", "MySQL"]
+      skills: ["MongoDB", "MySQL", "PostgreSQL", "Redis"]
     },
     {
       name: "Tools & Platforms",
@@ -36,7 +36,7 @@ export const siteConfig = {
     }
   ],
   skills: [
-    "C++", "C", "Python", "JavaScript", "SQL", "React.js", "Node.js", "Express.js", "MongoDB", "MySQL", "Tailwind CSS", "Git", "REST APIs"
+    "C++", "C", "Python", "JavaScript", "TypeScript", "SQL", "React.js", "Node.js", "Express.js", "MongoDB", "MySQL", "PostgreSQL", "Redis", "Tailwind CSS", "Git", "REST APIs"
   ],
   cpStats: {
     totalSolved: "1,500+",
@@ -58,8 +58,8 @@ export const siteConfig = {
     },
     leetcode: {
       title: "LeetCode",
-      rank: "Knight Track",
-      maxRating: 1840,
+      rank: "Knight • Max Rating 1914",
+      maxRating: 1914,
       solved: "500+",
       url: "https://leetcode.com/u/agarwal_yug/",
       badgeColor: "text-amber-400 bg-amber-500/10 border-amber-500/20"
@@ -70,6 +70,13 @@ export const siteConfig = {
     }
   },
   achievements: [
+    {
+      title: "Regionalist",
+      event: "ICPC 2026",
+      organization: "Amritapuri & Kanpur Sites",
+      type: "ICPC Regionals",
+      highlight: "Regionalist at both the Amritapuri and Kanpur ICPC regional sites in 2026."
+    },
     {
       title: "Semifinalist",
       event: "Flipkart GRiD 8.0",
@@ -123,8 +130,8 @@ export const siteConfig = {
     solved: "1500+",
     cf_rating: "Specialist (1554)",
     cc_rating: "4 ★ (1812)",
-    lc_rating: "1840",
-    projectsCount: "3+ Featured"
+    lc_rating: "1914",
+    projectsCount: "5 Featured"
   }
 };
 

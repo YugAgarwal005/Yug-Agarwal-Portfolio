@@ -28,12 +28,12 @@ export default function CompetitiveProgramming() {
     },
     {
       name: cpStats.leetcode.title,
-      rank: "Max Rating 1840",
+      rank: cpStats.leetcode.rank,
       maxRating: cpStats.leetcode.maxRating,
       solved: cpStats.leetcode.solved,
       url: cpStats.leetcode.url,
       icon: <Terminal size={20} />,
-      badge: "500+ Solved",
+      badge: "Knight",
       badgeClass: "bg-amber-50 text-amber-700 border-amber-200"
     }
   ];

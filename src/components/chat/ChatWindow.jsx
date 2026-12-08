@@ -5,7 +5,7 @@ import { Send, User, Bot, Trash2 } from "lucide-react";
 
 export default function ChatWindow() {
   const [messages, setMessages] = useState([
-    { role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, competitive programming ratings, full-stack projects, or technical skills." }
+    { role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, competitive programming ratings, software projects, or technical skills." }
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -58,12 +58,12 @@ export default function ChatWindow() {
   };
 
   const clearChat = () => {
-    setMessages([{ role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, competitive programming ratings, full-stack projects, or technical skills." }]);
+    setMessages([{ role: "assistant", content: "Hi! I'm Yug's AI assistant. Ask me about his background, competitive programming ratings, software projects, or technical skills." }]);
   };
 
   const suggestions = [
     "What are your competitive programming achievements?",
-    "Tell me about CodeByte and your tech stack.",
+    "Tell me about LeakLens, CFRater, and your tech stack.",
     "Are you open to internships?",
     "How can I get in touch with you?",
   ];

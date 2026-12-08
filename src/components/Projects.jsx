@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ExternalLink, Github, Code2, Package, Trophy, Folder, Sparkles, BookOpen } from "lucide-react";
+import { ExternalLink, Github, Code2, Package, Trophy, Folder, Sparkles, BookOpen, Shield, Cpu } from "lucide-react";
 import projects from "@/content/projects.json";
 import ProjectModal from "./ProjectModal";
 
 const getProjectIcon = (title) => {
   const normalized = title.toLowerCase();
   if (normalized.includes("codebyte") || normalized.includes("code")) return <Code2 size={20} />;
+  if (normalized.includes("leaklens") || normalized.includes("dlp")) return <Shield size={20} />;
+  if (normalized.includes("cfrater") || normalized.includes("rater")) return <Cpu size={20} />;
   if (normalized.includes("inventory")) return <Package size={20} />;
   if (normalized.includes("contest") || normalized.includes("tracker")) return <Trophy size={20} />;
   return <Folder size={20} />;
@@ -36,7 +38,7 @@ export default function Projects() {
                 Featured Software Projects
               </h2>
               <p className="text-sm sm:text-base text-gray-600 max-w-2xl font-normal leading-relaxed">
-                Full-stack platforms and tools built with production-ready architecture, secure authentication, and optimized database modeling.
+                Full-stack platforms, a privacy-first browser extension, and an ML-powered tool built with production-ready architecture and disciplined engineering.
               </p>
             </div>
           </motion.div>
@@ -54,12 +56,12 @@ export default function Projects() {
               >
                 <div className="w-full flex flex-col justify-between bg-white border border-gray-200 hover:border-gray-300 rounded-xl p-5 sm:p-6 transition-all duration-200 hover:shadow-xs">
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="p-2 rounded-lg bg-blue-50 text-blue-600 border border-blue-100">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="p-2 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 shrink-0">
                         {getProjectIcon(project.title)}
                       </div>
                       {project.category && (
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-600 font-mono">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-600 font-mono text-right">
                           {project.category}
                         </span>
                       )}

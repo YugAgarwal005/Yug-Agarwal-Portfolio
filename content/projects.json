@@ -33,6 +33,70 @@
     }
   },
   {
+    "id": "leaklens",
+    "title": "LeakLens",
+    "tagline": "Privacy-First Real-Time Sensitive Data Protection for the Browser",
+    "category": "Browser Extension • Data Loss Prevention",
+    "description": "A 100% client-side DLP browser extension that detects Aadhaar, PAN, payment cards, UPI IDs, bank details and API keys while you type or paste, and blocks accidental submission on websites and AI chat interfaces. Uses algorithmic validation (Verhoeff, Luhn, Shannon entropy) to avoid false alarms, with zero network exfiltration.",
+    "highlights": [
+      "9 built-in algorithmic detectors covering Aadhaar (Verhoeff), payment cards (Luhn), PAN, UPI (NPCI PSP handles), IFSC (RBI format), and 14+ API key formats with Shannon entropy",
+      "Custom regex rule engine with ReDoS protection (512-char cap) and optional Luhn verification",
+      "Two-phase warning UX: non-blocking floating pill while typing and Shadow DOM modal block on Enter or submit across SPAs and strict-CSP sites",
+      "100% client-side with strict CSP (connect-src 'none'), per-domain policies, 224 passing unit tests, and Chrome/Edge MV3 + Firefox builds"
+    ],
+    "link": "https://github.com/YugAgarwal005/LeakLens",
+    "tech": ["TypeScript", "WXT", "Manifest V3", "React", "Shadow DOM", "Zod", "Vitest"],
+    "caseStudy": {
+      "problem": "People accidentally paste confidential data (Aadhaar, PAN, payment cards, UPI IDs, bank details, and API keys) into web forms and AI chatbots like ChatGPT and Claude, while naive regex-only detectors generate too many false alarms.",
+      "solution": "Built a 100% client-side browser extension where detection runs entirely in memory. Aadhaar is validated via the Verhoeff checksum, payment cards (Visa/MC/Amex/RuPay) via Luhn, PAN by structure and 4th-character taxpayer class, UPI against NPCI PSP handles, IFSC by RBI format, and API keys across 14+ provider formats plus Shannon entropy (>= 4.0 bits/char). Includes a custom regex rule engine with ReDoS protection (512-char cap) and optional Luhn check, paired with a two-phase warning flow: a non-blocking floating pill while typing, then a full modal block on Enter or form submit.",
+      "architecture": "Three-part extension architecture: a background service worker (session counters and user approvals), a content script (DOM observer, Shadow DOM warning modal, and floating badges), and a framework-agnostic TypeScript core (detection engine, per-domain policy evaluator, risk scoring, and Zod-typed storage) hardened with a strict extension CSP (connect-src 'none') and zero telemetry or external network calls.",
+      "keyFeatures": [
+        "9 Built-In Algorithmic Detectors: Verhoeff checksum for Aadhaar, Luhn for payment cards (Visa/MC/Amex/RuPay), PAN structure & taxpayer class, NPCI PSP handles for UPI, RBI IFSC validation, and 14+ API key patterns with Shannon entropy (>= 4.0 bits/char).",
+        "Custom Regex Rule Engine: Supports user-defined detection rules protected against ReDoS (512-char cap) with an optional Luhn verification toggle.",
+        "Two-Phase Warning Flow: Non-blocking floating pill alerts while typing or pasting, escalating to a full blocking modal on Enter or form submission.",
+        "Per-Domain Policies & Zero Exfiltration: Configurable trusted, stricter, and excluded domain modes with strict CSP (connect-src 'none'), in-memory processing only, and zero external requests."
+      ],
+      "technicalChallenges": [
+        "Isolated Shadow DOM rendering for the warning modal so styles and UI remain reliable on sites with strict CSPs (such as ChatGPT and GitHub) where iframe-based extensions break.",
+        "Supporting modern SPAs (React, Vue, Next.js, Angular) by intercepting both native form submit events and JavaScript keydown submission flows.",
+        "Minimizing false alarms with algorithmic validators (Verhoeff, Luhn, Shannon entropy) and preventing catastrophic backtracking in custom regex rules via a 512-char cap."
+      ],
+      "learnings": "Shipped 9 built-in detectors backed by 224 passing Vitest unit tests with builds for Chrome/Edge MV3 and Firefox. Deepened practical mastery of browser extension security, Shadow DOM isolation, SPA event interception, and privacy-first client-side DLP architecture."
+    }
+  },
+  {
+    "id": "cfrater",
+    "title": "CFRater",
+    "tagline": "ML-Powered Codeforces Problem Difficulty Estimator",
+    "category": "Machine Learning • Problem-Rating Tool",
+    "description": "Predicts the Codeforces difficulty rating of any problem from its statement, constraints, tags and an optional C++ solution, using a stacked ML ensemble (XGBoost, LightGBM, Random Forest, Ridge) with isotonic calibration. Handles every Codeforces copy-paste format.",
+    "highlights": [
+      "Stacked ensemble (Ridge, XGBoost, LightGBM, Random Forest regressor & classifier) with Ridge meta-learner and isotonic calibration achieving MAE ~341 and R² 0.57",
+      "Feature pipeline combining 18,000 TF-IDF features, 39 multi-hot topic tags, log-scaled constraint bounds (n, m, k, q, t), structural signals, and optional C++ solution analysis",
+      "4x data augmentation handling original LaTeX/markdown, rendered plain text, mangled superscript-loss text (e.g. 105 instead of 10^5), and cleaned plain text",
+      "Includes a Codeforces API data-collection scraper, retraining pipeline, and live web app for instant difficulty estimates"
+    ],
+    "link": "https://github.com/YugAgarwal005/cfrater",
+    "live": "https://cfrater.onrender.com",
+    "tech": ["Python", "XGBoost", "LightGBM", "Random Forest", "TF-IDF", "Ensemble Learning"],
+    "caseStudy": {
+      "problem": "Estimating how hard a competitive programming problem is usually takes years of experience, and official Codeforces ratings are only assigned after a problem has been solved by many participants.",
+      "solution": "Built a stacked ML ensemble combining a Ridge baseline, XGBoost, LightGBM (best single model, MAE 366), and Random Forest (regressor + classifier) via a Ridge stacking meta-learner and an isotonic calibrator to fix range-compression bias. The final calibrated ensemble achieves MAE ~341 and R² 0.57. Note: Predictions are ML estimates, not official Codeforces ratings.",
+      "architecture": "End-to-end machine learning system featuring a Codeforces API scraper for dataset collection, a 4x copy-paste augmentation stage, a hybrid feature-engineering pipeline, a stacked ensemble training and isotonic calibration pipeline, and a live web app serving real-time estimates.",
+      "keyFeatures": [
+        "Rich Multi-Modal Features: 18,000 TF-IDF text features, multi-hot encoding of 39 Codeforces topic tags, and parsed constraint bounds (n, m, k, q, t) on a log scale.",
+        "Structural & C++ Code Signals: Captures text length, formula density, condition count, algorithmic keywords, and algorithms/data structures detected from optional C++ solutions.",
+        "Stacked Ensemble with Isotonic Calibration: Combines Ridge, XGBoost, LightGBM (MAE 366 single model), and Random Forest models under a Ridge meta-learner + isotonic calibrator (MAE ~341, R² 0.57).",
+        "Scraper & Retraining Pipeline: Includes an automated Codeforces API data-collection scraper and full retraining workflow powering the deployed web app."
+      ],
+      "technicalChallenges": [
+        "Supporting every messy Codeforces copy-paste format via 4x data augmentation: original LaTeX/markdown, rendered plain text, mangled superscript-loss text (such as '105' instead of '10^5'), and cleaned plain text.",
+        "Correcting range-compression bias in ensemble regression predictions through post-hoc isotonic calibration on top of the Ridge stacking meta-learner."
+      ],
+      "learnings": "Reached MAE ~341 and R² 0.57 with the calibrated ensemble (predictions are estimates, not official Codeforces ratings), strengthening hands-on skills in domain-specific feature engineering, model stacking, calibration, and building ML systems resilient to noisy text inputs."
+    }
+  },
+  {
     "id": "inventory-management",
     "title": "Inventory Management System",
     "tagline": "Transactional DBMS & Supply Chain Workflow Platform",

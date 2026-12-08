@@ -114,7 +114,7 @@ function Footer() {
               <ul className="space-y-2">
                 <li><a href={siteConfig.links.codeforces} target="_blank" rel="noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-1.5"><Code2 size={13} /> Codeforces (1554)</a></li>
                 <li><a href={siteConfig.links.codechef} target="_blank" rel="noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-1.5"><Globe size={13} /> CodeChef (4★ 1812)</a></li>
-                <li><a href={siteConfig.links.leetcode} target="_blank" rel="noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-1.5"><Terminal size={13} /> LeetCode (1840)</a></li>
+                <li><a href={siteConfig.links.leetcode} target="_blank" rel="noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-1.5"><Terminal size={13} /> LeetCode (1914)</a></li>
                 <li><a href={siteConfig.links.codolio} target="_blank" rel="noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-1.5"><ExternalLink size={13} /> Codolio Tracker</a></li>
               </ul>
             </div>

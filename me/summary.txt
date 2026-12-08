@@ -1,30 +1,34 @@
-Pre-final year B.Tech student in Information Technology at IIIT Bhubaneswar with a strong focus on full-stack software engineering, scalable web architectures, and competitive programming.
+Pre-final year B.Tech student in Information Technology at IIIT Bhubaneswar with a strong focus on full-stack software engineering, scalable web architectures, privacy-first browser tools, applied machine learning, and competitive programming.
 
 Competitive Programming & Problem Solving:
+- ICPC 2026 Regionalist (Amritapuri & Kanpur Sites)
 - Codeforces Specialist (Max Rating: 1554, 700+ problems solved)
 - CodeChef 4-Star (Max Rating: 1812, Global Rank 103 in Starters 239)
-- LeetCode Max Rating: 1840 (500+ problems solved, Rank 796 in Biweekly 172)
+- LeetCode Knight (Max Rating: 1914, 500+ problems solved, Rank 796 in Biweekly 172)
 - Overall 1,500+ algorithmic problems solved across platforms
 - Top 700 globally among 50,000+ solvers in the TLE Eliminators CP-31 Sheet
 
 Contest Achievements:
+- Regionalist, ICPC 2026 (Amritapuri & Kanpur Sites): Regionalist at both the Amritapuri and Kanpur ICPC regional sites in 2026.
 - Semifinalist, Flipkart GRiD 8.0 (National Engineering Challenge / Hackathon)
+- Global Rank 103, CodeChef Starters 239 (Division 3)
+- Rank 796, LeetCode Biweekly 172
 - Rank 4, Code of Thrones 2026 (IIIT Surat)
 - All India Rank (AIR) 89, AlgoUtsav 2026 (NIT Rourkela)
-- Global Rank 103, CodeChef Starters 239 (Division 2)
-- Rank 796, LeetCode Biweekly 172
 
 Leadership & Mentorship:
 - CP Lead at Tech Society, IIIT Bhubaneswar (July 2026 – Present): Leading the Competitive Programming domain, organizing collegiate contests, curating problem sets, and mentoring junior engineers in data structures and algorithmic problem solving.
 
-Key Projects:
+Key Projects (in featured order):
 1. CodeByte: A gamified full-stack coding education platform providing structured, progressive pathways for learning Java, C/C++, and Python with interactive modules, progress tracking, and secure JWT + Google OAuth authentication (React, Node.js, Express, MongoDB).
-2. Inventory Management System: A comprehensive DBMS project featuring product cataloging, supplier tracking, low-stock threshold triggers, and transactional workflows for sales and restocking (React, Node.js, Express, MongoDB, JWT).
-3. Contest Hub: A real-time dashboard aggregating competitive programming contests from Codeforces, LeetCode, and CodeChef with live timezone-synced countdowns and smart filtering (React, Node.js, Tailwind CSS).
+2. LeakLens: A 100% client-side DLP browser extension (TypeScript, WXT, Manifest V3, React, Shadow DOM, Zod, Vitest) that detects Aadhaar (Verhoeff checksum), PAN (structure + 4th-char taxpayer class), payment cards (Luhn for Visa/MC/Amex/RuPay), UPI IDs (NPCI PSP handles), IFSC (RBI format), bank details, and API keys (14+ provider formats + Shannon entropy >= 4.0 bits/char) while you type or paste, and blocks accidental submission on websites and AI chat interfaces like ChatGPT and Claude. Features a custom regex rule engine with ReDoS protection (512-char cap) and optional Luhn check, a two-phase warning flow (non-blocking floating pill while typing, isolated Shadow DOM modal block on Enter/submit across SPAs and strict-CSP sites), per-domain policies (trusted/stricter/excluded), strict extension CSP (connect-src 'none', zero network exfiltration or telemetry), 9 built-in detectors, 224 passing unit tests, and Chrome/Edge MV3 + Firefox builds. Source: https://github.com/YugAgarwal005/LeakLens (no hosted live app link since it is a browser extension).
+3. CFRater: An ML-powered Codeforces problem difficulty estimator (Python, XGBoost, LightGBM, Random Forest, TF-IDF, Ensemble Learning) that predicts a problem's rating from its statement, constraints, tags, and optional C++ solution using a stacked ensemble (Ridge baseline, XGBoost, LightGBM single-model MAE 366, Random Forest regressor + classifier, Ridge stacking meta-learner, and isotonic calibrator to fix range-compression bias), achieving MAE ~341 and R² 0.57. Uses 18,000 TF-IDF features, 39 multi-hot topic tags, log-scaled constraint bounds (n, m, k, q, t), structural signals, optional C++ algorithm/data-structure detection, 4x data augmentation for all Codeforces copy-paste formats (LaTeX/markdown, rendered plain text, mangled superscript-loss like 105 vs 10^5, cleaned plain text), plus a Codeforces API scraper and retraining pipeline. Note: Predictions are estimates, not official Codeforces ratings. Source: https://github.com/YugAgarwal005/cfrater | Live App: https://cfrater.onrender.com
+4. Inventory Management System: A comprehensive DBMS project featuring product cataloging, supplier tracking, low-stock threshold triggers, and transactional workflows for sales and restocking (React, Node.js, Express, MongoDB, JWT).
+5. Contest Hub: A real-time dashboard aggregating competitive programming contests from Codeforces, LeetCode, and CodeChef with live timezone-synced countdowns and smart filtering (React, Node.js, Tailwind CSS).
 
 Technical Skills:
-- Languages: C++, C, Python, JavaScript, SQL
+- Languages: C++, C, Python, JavaScript, TypeScript, SQL
 - Frontend: React.js, Tailwind CSS, Vite, HTML5, CSS3
 - Backend & APIs: Node.js, Express.js, RESTful APIs, JWT Auth, Google OAuth
-- Databases: MongoDB, MySQL
-- Tools & Platforms: Git, GitHub, VS Code, Postman, Vercel
+- Databases: MongoDB, MySQL, PostgreSQL, Redis
+- Tools & Platforms: Git, GitHub, VS Code, Postman, MongoDB Compass, Vercel
