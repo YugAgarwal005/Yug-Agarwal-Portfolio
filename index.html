@@ -3,11 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0e11" />
     <title>Yug Agarwal — Software Developer & Competitive Programmer</title>
     <meta name="description" content="Personal portfolio of Yug Agarwal, pre-final year IT undergraduate at IIIT Bhubaneswar, ICPC 2026 Regionalist, Codeforces Specialist, CodeChef 4-Star, LeetCode Knight (1914), and software developer." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta property="og:title" content="Yug Agarwal — Software Developer & Competitive Programmer" />
+    <meta property="og:description" content="ICPC 2026 Regionalist, Codeforces Specialist (1554), CodeChef 4-Star (1812), LeetCode Knight (1914), and full-stack software developer building CodeByte, LeakLens, and CFRater." />
+
+    <!-- Custom YA Monogram Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Editorial Typography: Fraunces + Source Sans 3 + Source Code Pro (BootIntro only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,30,0,500..600;1,9..144,30,0,500..600&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>html,body{background-color:#0b0e11;color:#ece9e2;}</style>
+
     <script>
       // Early script error interception to safely silence anonymous or third-party cross-origin scripts or extension failures
       (function() {
@@ -17,10 +32,9 @@
           return m.includes("script error") || !u || u.includes("extension") || m.includes("unexpected token '<'") || u.includes("google") || m.includes("resizeobserver");
         };
 
-        window.onerror = function(message, source, lineno, colno, error) {
+        window.onerror = function(message, source) {
           if (suppress(message, source)) {
-            console.warn("Suppressed early cross-origin/external script error:", message, "from", source);
-            return true; // Prevents the error from bubble-up
+            return true;
           }
           return false;
         };
@@ -47,4 +61,3 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
-

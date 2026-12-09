@@ -8,6 +8,8 @@ export const siteConfig = {
     github: import.meta.env.VITE_GITHUB_URL || "https://github.com/YugAgarwal005/",
     linkedin: import.meta.env.VITE_LINKEDIN_URL || "https://www.linkedin.com/in/yugagarwal005/",
     email: import.meta.env.VITE_EMAIL_ID || "imyug2005@gmail.com",
+    gmailCompose:
+      "https://mail.google.com/mail/?view=cm&fs=1&to=imyug2005@gmail.com&su=Hello%20Yug",
     codeforces: import.meta.env.VITE_CODEFORCES_URL || "https://codeforces.com/profile/Yug_Agarwal005",
     codechef: import.meta.env.VITE_CODECHEF_URL || "https://www.codechef.com/users/agarwal_yug",
     leetcode: import.meta.env.VITE_LEETCODE_URL || "https://leetcode.com/u/agarwal_yug/",

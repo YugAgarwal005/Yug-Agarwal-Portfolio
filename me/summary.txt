@@ -1,4 +1,10 @@
-Pre-final year B.Tech student in Information Technology at IIIT Bhubaneswar with a strong focus on full-stack software engineering, scalable web architectures, privacy-first browser tools, applied machine learning, and competitive programming.
+Pre-final year B.Tech student in Information Technology at IIIT Bhubaneswar (CGPA: 8.11) who enjoys solving hard problems and building reliable software. Beyond competitive programming, builds full-stack web products, a privacy-first browser extension, and ML tools, and is currently open for software engineering internships.
+
+Education:
+- Degree: B.Tech in Information Technology (Pre-Final Year)
+- Institution: IIIT Bhubaneswar (https://www.iiit-bh.ac.in)
+- CGPA: 8.11
+- Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, DBMS, SQL, Computer Networks, Distributed Systems, Artificial Intelligence
 
 Competitive Programming & Problem Solving:
 - ICPC 2026 Regionalist (Amritapuri & Kanpur Sites)
