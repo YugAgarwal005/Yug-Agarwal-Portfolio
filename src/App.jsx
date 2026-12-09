@@ -299,6 +299,15 @@ function Footer() {
                     About Me
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="/#contact"
+                    onClick={(e) => handleSectionLink(e, "contact")}
+                    className="hover:text-[var(--accent)] transition-colors"
+                  >
+                    Contact
+                  </Link>
+                </li>
               </ul>
             </div>
 

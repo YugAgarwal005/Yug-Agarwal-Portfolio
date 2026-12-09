@@ -100,8 +100,15 @@ export default function BootIntro() {
         if (!AudioCtx) return null;
         const ctx = new AudioCtx();
         const master = ctx.createGain();
-        master.gain.value = 0.35;
-        master.connect(ctx.destination);
+        master.gain.value = 0.78;
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-6, ctx.currentTime);
+        compressor.knee.setValueAtTime(12, ctx.currentTime);
+        compressor.ratio.setValueAtTime(4, ctx.currentTime);
+        compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+        compressor.release.setValueAtTime(0.12, ctx.currentTime);
+        master.connect(compressor);
+        compressor.connect(ctx.destination);
 
         const len = Math.floor(ctx.sampleRate * 0.6);
         const noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -143,13 +150,13 @@ export default function BootIntro() {
       const filter = ctx.createBiquadFilter();
       filter.type = "bandpass";
       filter.frequency.setValueAtTime(1200 + Math.random() * 1200, t);
-      filter.Q.setValueAtTime(2.2, t);
+      filter.Q.setValueAtTime(1.6, t);
 
       const gain = ctx.createGain();
-      const peak = 0.04 + Math.random() * 0.03;
+      const peak = 0.2 + Math.random() * 0.1;
       gain.gain.setValueAtTime(0.0001, t);
       gain.gain.linearRampToValueAtTime(peak, t + 0.002);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.015);
 
       src.connect(filter);
       filter.connect(gain);
@@ -176,8 +183,8 @@ export default function BootIntro() {
       osc.frequency.exponentialRampToValueAtTime(72, t + 0.06);
 
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.18, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      gain.gain.setValueAtTime(0.38, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
 
       osc.connect(gain);
       gain.connect(master);
@@ -201,8 +208,8 @@ export default function BootIntro() {
       osc.frequency.exponentialRampToValueAtTime(1420, t + 0.025);
 
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.1, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+      gain.gain.setValueAtTime(0.24, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
 
       osc.connect(gain);
       gain.connect(master);
@@ -228,7 +235,7 @@ export default function BootIntro() {
       osc.frequency.exponentialRampToValueAtTime(60, t + 0.55);
 
       const oscGain = ctx.createGain();
-      oscGain.gain.setValueAtTime(0.14, t);
+      oscGain.gain.setValueAtTime(0.36, t);
       oscGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
 
       osc.connect(oscGain);
@@ -244,10 +251,10 @@ export default function BootIntro() {
       filter.type = "bandpass";
       filter.frequency.setValueAtTime(3000, t);
       filter.frequency.exponentialRampToValueAtTime(200, t + 0.55);
-      filter.Q.setValueAtTime(1.8, t);
+      filter.Q.setValueAtTime(1.6, t);
 
       const nGain = ctx.createGain();
-      nGain.gain.setValueAtTime(0.08, t);
+      nGain.gain.setValueAtTime(0.24, t);
       nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
 
       src.connect(filter);
@@ -273,8 +280,8 @@ export default function BootIntro() {
       osc.frequency.setValueAtTime(2000, t);
 
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.12, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+      gain.gain.setValueAtTime(0.32, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
 
       osc.connect(gain);
       gain.connect(master);
